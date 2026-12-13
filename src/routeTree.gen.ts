@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DeskDothtmlRouteImport } from './routes/desk[.]html'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LivePreviewRouteImport } from './routes/live-preview'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
@@ -20,6 +21,11 @@ import { Route as TermsRouteImport } from './routes/terms'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeskDothtmlRoute = DeskDothtmlRouteImport.update({
+  id: '/desk.html',
+  path: '/desk.html',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -55,6 +61,7 @@ const TermsRoute = TermsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/desk.html': typeof DeskDothtmlRoute
   '/how-it-works': typeof HowItWorksRoute
   '/live-preview': typeof LivePreviewRoute
   '/onboarding': typeof OnboardingRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/desk.html': typeof DeskDothtmlRoute
   '/how-it-works': typeof HowItWorksRoute
   '/live-preview': typeof LivePreviewRoute
   '/onboarding': typeof OnboardingRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/desk.html': typeof DeskDothtmlRoute
   '/how-it-works': typeof HowItWorksRoute
   '/live-preview': typeof LivePreviewRoute
   '/onboarding': typeof OnboardingRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/desk.html'
     | '/how-it-works'
     | '/live-preview'
     | '/onboarding'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/desk.html'
     | '/how-it-works'
     | '/live-preview'
     | '/onboarding'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/desk.html'
     | '/how-it-works'
     | '/live-preview'
     | '/onboarding'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeskDothtmlRoute: typeof DeskDothtmlRoute
   HowItWorksRoute: typeof HowItWorksRoute
   LivePreviewRoute: typeof LivePreviewRoute
   OnboardingRoute: typeof OnboardingRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desk.html': {
+      id: '/desk.html'
+      path: '/desk.html'
+      fullPath: '/desk.html'
+      preLoaderRoute: typeof DeskDothtmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeskDothtmlRoute: DeskDothtmlRoute,
   HowItWorksRoute: HowItWorksRoute,
   LivePreviewRoute: LivePreviewRoute,
   OnboardingRoute: OnboardingRoute,

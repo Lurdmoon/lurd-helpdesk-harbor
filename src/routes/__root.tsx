@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "@/components/lurddesk/shell";
 import { Toaster } from "sonner";
 import { Button } from "@/components/ui/button";
+import { AuthProvider } from "@/components/lurddesk/auth";
 
 function NotFoundComponent() {
   return (
@@ -85,10 +86,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "LurdDesk — Less chaos. More done." },
-      { name: "description", content: "Branded queues, customer intake, and WhatsApp handoffs for busy service desks." },
+      {
+        name: "description",
+        content: "Branded queues, customer intake, and WhatsApp handoffs for busy service desks.",
+      },
       { name: "author", content: "LurdDesk" },
       { property: "og:title", content: "LurdDesk — Less chaos. More done." },
-      { property: "og:description", content: "Branded queues, customer intake, and WhatsApp handoffs for busy service desks." },
+      {
+        property: "og:description",
+        content: "Branded queues, customer intake, and WhatsApp handoffs for busy service desks.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -100,7 +107,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -129,10 +139,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Header />
-      <Outlet />
-      <Footer />
-      <Toaster theme="dark" position="bottom-right" />
+      <AuthProvider>
+        <Header />
+        <Outlet />
+        <Footer />
+        <Toaster theme="dark" position="bottom-right" />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

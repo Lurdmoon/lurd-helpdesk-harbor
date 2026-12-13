@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the marketing website and business onboarding in focused LurdDesk components with public content routes; this keeps the homepage usable while giving each section shareable metadata.
+- Define visual styling and configurable brand accents in global semantic CSS tokens; this keeps storefronts and previews consistent.
+- Create business ownership through the signup trigger and store memberships in the protected user_roles table; editable account metadata must never grant access to an existing business.
+- Use authenticated server functions only for staff invitations after checking owner membership; ordinary queue reads and updates use the user-scoped client and RLS.
+- Expose customer storefronts and private ticket tracking through narrow public RPCs; never expose private ticket rows or internal notes to anonymous visitors.
+- Keep one shared auth subscriber in AuthProvider; session-aware navigation and operator views use that context.
