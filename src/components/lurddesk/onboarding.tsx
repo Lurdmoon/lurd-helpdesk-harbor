@@ -21,6 +21,7 @@ import { SERVICES, slugify, type Accent } from "@/lib/desk-rules";
 import { inviteStaff } from "@/lib/staff.functions";
 import { BookingPreview } from "./product-stage";
 import { ColorPicker } from "./marketing";
+import { useDeskAuth } from "./auth";
 export function PasswordInput({
   id,
   label,
@@ -103,6 +104,7 @@ export function LinkCopy({ label, url }: { label: string; url: string }) {
   );
 }
 export function Onboarding() {
+  const { session } = useDeskAuth();
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [customSlug, setCustomSlug] = useState(false);
@@ -125,6 +127,9 @@ export function Onboarding() {
   useEffect(() => {
     setOrigin(window.location.origin);
   }, []);
+  useEffect(() => {
+    if (session?.user.email) setEmail(session.user.email);
+  }, [session?.user.email]);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
@@ -144,21 +149,35 @@ export function Onboarding() {
       if (checkError) throw checkError;
       if (existing?.length)
         throw new Error("That storefront link is taken. Please choose another slug.");
-      const { data, error: signupError } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/desk.html`,
-          data: { desk: { name, slug, whatsapp, location, accent, services } },
-        },
-      });
-      if (signupError) throw signupError;
-      if (!data.user || data.user.identities?.length === 0)
-        throw new Error(
-          "This email already has an account. Sign in to your Operator Desk instead.",
-        );
-      setVerify(!data.session);
-      if (staff && data.session) {
+      let signedIn = !!session;
+      if (session) {
+        const { error: launchError } = await supabase.rpc("launch_business", {
+          p_name: name,
+          p_slug: slug,
+          p_whatsapp: whatsapp,
+          p_location: location,
+          p_accent: accent,
+          p_services: services,
+        });
+        if (launchError) throw launchError;
+      } else {
+        const { data, error: signupError } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/desk.html`,
+            data: { desk: { name, slug, whatsapp, location, accent, services } },
+          },
+        });
+        if (signupError) throw signupError;
+        if (!data.user || data.user.identities?.length === 0)
+          throw new Error(
+            "This email already has an account. Sign in to your Operator Desk instead.",
+          );
+        signedIn = !!data.session;
+      }
+      setVerify(!signedIn);
+      if (staff && signedIn) {
         const { data: business } = await supabase
           .from("businesses")
           .select("id")
@@ -350,15 +369,22 @@ export function Onboarding() {
                       required
                       placeholder="you@yourbusiness.com"
                       value={email}
+                      readOnly={!!session}
                       onChange={(e) => setEmail(e.target.value)}
                     />
                   </div>
-                  <PasswordInput
-                    id="owner-password"
-                    label="Owner password"
-                    value={password}
-                    onChange={setPassword}
-                  />
+                  {session ? (
+                    <div className="notice m-0">
+                      You’re signed in. Your current account will own this desk.
+                    </div>
+                  ) : (
+                    <PasswordInput
+                      id="owner-password"
+                      label="Owner password"
+                      value={password}
+                      onChange={setPassword}
+                    />
+                  )}
                   <div className="full-field text-muted-foreground text-[9px] flex items-center gap-2">
                     <LockKeyhole size={11} />
                     Your login for the Operator Desk. Only you can manage settings.
@@ -393,8 +419,9 @@ export function Onboarding() {
                       onChange={setStaffPassword}
                     />
                     <p className="full-field text-muted-foreground text-[9px]">
-                      Verify your owner email first. Staff setup is completed from your Operator
-                      Desk.
+                      {session
+                        ? "An invitation will be sent to this staff email."
+                        : "Verify your owner email first. Staff setup is completed from your Operator Desk."}
                     </p>
                   </div>
                 )}

@@ -157,6 +157,7 @@ export function ColorPicker({ value, onChange }: { value: Accent; onChange: (v: 
     <div className="color-options" role="group" aria-label="Brand accent color">
       {ACCENTS.map((a) => (
         <Button
+          type="button"
           key={a}
           variant="ghost"
           className={`color-swatch swatch-${a}`}

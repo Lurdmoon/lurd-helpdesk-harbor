@@ -320,6 +320,7 @@ input {
   font-weight: 600;
 }
 .ticket-number {
+  white-space: nowrap;
   font-size: 31px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -1512,7 +1513,7 @@ input {
     font-size: 5px;
   }
   .ticket-number {
-    font-size: 22px;
+    font-size: 19px;
   }
   .queue-badge {
     padding: 7px 5px;

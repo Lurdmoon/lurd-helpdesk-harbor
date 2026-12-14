@@ -23,7 +23,7 @@ import { Wordmark } from "./brand";
 import { LinkCopy, PasswordInput } from "./onboarding";
 import { useDeskAuth } from "./auth";
 type TicketRow = Database["public"]["Tables"]["tickets"]["Row"];
-export function OperatorPage() {
+export function OperatorPage({ resetPassword = false }: { resetPassword?: boolean }) {
   const { session, loading } = useDeskAuth();
   return (
     <main className="desk-page">
@@ -35,6 +35,8 @@ export function OperatorPage() {
           </div>
         ) : !session ? (
           <Login />
+        ) : resetPassword ? (
+          <ResetPassword />
         ) : (
           <Suspense fallback={<div className="empty-state">Loading your queue…</div>}>
             <Operator userId={session.user.id} email={session.user.email || ""} />
@@ -50,8 +52,6 @@ function Login() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [reset, setReset] = useState(false);
-  const [recovery, setRecovery] = useState(false);
-  const { session } = useDeskAuth();
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
@@ -132,6 +132,47 @@ function Login() {
     </div>
   );
 }
+function ResetPassword() {
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    const { error } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    if (error) {
+      setError(error.message);
+      return;
+    }
+    setPassword("");
+    toast.success("Your password has been updated.");
+    await navigate({ to: "/desk.html", search: {}, replace: true });
+  }
+  return (
+    <div className="login-panel">
+      <h1>Choose a new password.</h1>
+      <form onSubmit={submit}>
+        <PasswordInput
+          id="reset-password"
+          label="New password"
+          value={password}
+          onChange={setPassword}
+        />
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
+        <Button disabled={busy}>
+          {busy ? <Loader2 className="animate-spin" /> : "Save New Password"}
+        </Button>
+      </form>
+    </div>
+  );
+}
 function Operator({ userId, email }: { userId: string; email: string }) {
   const client = useQueryClient();
   const navigate = useNavigate();
@@ -148,6 +189,7 @@ function Operator({ userId, email }: { userId: string; email: string }) {
   const addStaff = useServerFn(inviteStaff);
   const { data: account } = useSuspenseQuery({
     queryKey: ["desk-account", userId],
+    refetchInterval: 5000,
     queryFn: async () => {
       const { data: role, error } = await supabase
         .from("user_roles")
@@ -218,7 +260,10 @@ function Operator({ userId, email }: { userId: string; email: string }) {
     setWalkIn(false);
     setWn("");
     setWp("");
-    await client.invalidateQueries({ queryKey: ["desk-tickets", userId] });
+    await Promise.all([
+      client.invalidateQueries({ queryKey: ["desk-tickets", userId] }),
+      client.invalidateQueries({ queryKey: ["desk-account", userId] }),
+    ]);
     toast.success("Walk-in ticket added. No credits used.");
   }
   async function createStaff(e: FormEvent<HTMLFormElement>) {
@@ -456,7 +501,12 @@ function Operator({ userId, email }: { userId: string; email: string }) {
           size="icon"
           title="Refresh queue"
           aria-label="Refresh queue"
-          onClick={() => client.invalidateQueries({ queryKey: ["desk-tickets", userId] })}
+          onClick={() =>
+            Promise.all([
+              client.invalidateQueries({ queryKey: ["desk-tickets", userId] }),
+              client.invalidateQueries({ queryKey: ["desk-account", userId] }),
+            ])
+          }
         >
           <RefreshCw size={15} />
         </Button>

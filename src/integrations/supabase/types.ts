@@ -175,6 +175,17 @@ export type Database = {
           whatsapp: string
         }[]
       }
+      launch_business: {
+        Args: {
+          p_accent: string
+          p_location: string
+          p_name: string
+          p_services: string[]
+          p_slug: string
+          p_whatsapp: string
+        }
+        Returns: string
+      }
       submit_ticket: {
         Args: {
           p_details?: string

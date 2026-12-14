@@ -8,6 +8,13 @@
       "when": 1797084569687,
       "tag": "0000_create_lurddesk_businesses_and_queue",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797206608106,
+      "tag": "0001_allow_existing_accounts_to_launch_a_desk",
+      "breakpoints": true
     }
   ]
 }
