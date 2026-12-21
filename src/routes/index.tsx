@@ -18,6 +18,7 @@ export const Route = createFileRoute("/")({
     pageHead(
       "LurdDesk — Put your queue in order",
       "Turn chaotic DMs and walk-ins into an ordered queue. Branded intake, live ticket tracking, and WhatsApp handoffs. Start with 50 free credits.",
+      "/",
     ),
   component: Home,
 });

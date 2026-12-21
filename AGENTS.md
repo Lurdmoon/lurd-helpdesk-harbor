@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Keep social metadata in the shared leaf-route head helper and render the official preview from scripts/og-preview.html; this avoids duplicate image tags and preserves exact logo geometry in reproducible exports.
 - Keep the marketing website and business onboarding in focused LurdDesk components with public content routes; this keeps the homepage usable while giving each section shareable metadata.
 - Define visual styling and configurable brand accents in global semantic CSS tokens; this keeps storefronts and previews consistent.
 - Create business ownership through the signup trigger or authenticated launch RPC and store memberships in protected user_roles; editable account metadata must never grant access to an existing business.

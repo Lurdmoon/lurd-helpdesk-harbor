@@ -6,6 +6,7 @@ export const Route = createFileRoute("/onboarding")({
     pageHead(
       "Launch Your Business Desk",
       "Create your branded LurdDesk storefront, owner account, and live queue with 50 free ticket credits.",
+      "/onboarding",
     ),
   component: Onboarding,
 });

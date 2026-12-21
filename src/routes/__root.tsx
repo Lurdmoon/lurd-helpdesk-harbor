@@ -79,23 +79,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Page titles, descriptions, canonicals, and social images belong to leaf routes.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "LurdDesk — Less chaos. More done." },
-      {
-        name: "description",
-        content: "Branded queues, customer intake, and WhatsApp handoffs for busy service desks.",
-      },
       { name: "author", content: "LurdDesk" },
-      { property: "og:title", content: "LurdDesk — Less chaos. More done." },
-      {
-        property: "og:description",
-        content: "Branded queues, customer intake, and WhatsApp handoffs for busy service desks.",
-      },
+      { property: "og:site_name", content: "LurdDesk" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

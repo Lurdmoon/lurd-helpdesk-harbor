@@ -24,15 +24,37 @@ export function creditCost(walkIn: boolean) {
 export function whatsappLink(phone: string, text: string) {
   return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
-export function pageHead(title: string, description: string) {
+export const SOCIAL_PREVIEW_URL = "https://lurd-helpdesk-harbor.lovable.app/og-preview.png";
+const SITE_URL = "https://lurd-helpdesk-harbor.lovable.app";
+export function pageHead(title: string, description: string, path?: string) {
+  const pageTitle = title.includes("LurdDesk") ? title : `${title} | LurdDesk`;
   return {
     meta: [
-      { title: `${title} | LurdDesk` },
+      { title: pageTitle },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} | LurdDesk` },
+      { property: "og:title", content: pageTitle },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      ...(path ? [{ property: "og:url", content: `${SITE_URL}${path}` }] : []),
+      { property: "og:site_name", content: "LurdDesk" },
+      { property: "og:image", content: SOCIAL_PREVIEW_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/png" },
+      {
+        property: "og:image:alt",
+        content:
+          "LurdDesk — Buried DMs. Crowded counters. Any update? One branded link. One clear queue. Every customer in the loop.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: pageTitle },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: SOCIAL_PREVIEW_URL },
+      {
+        name: "twitter:image:alt",
+        content: "LurdDesk — One branded link. One clear queue. Every customer in the loop.",
+      },
     ],
+    links: path ? [{ rel: "canonical", href: `${SITE_URL}${path}` }] : [],
   };
 }

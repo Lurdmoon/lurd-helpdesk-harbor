@@ -7,6 +7,7 @@ export const Route = createFileRoute("/live-preview")({
     pageHead(
       "Live Product Preview",
       "Explore the connected customer storefront and operator command desk. See your business brand live in LurdDesk.",
+      "/live-preview",
     ),
   component: Page,
 });

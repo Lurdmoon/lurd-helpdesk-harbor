@@ -1,4 +1,5 @@
 # LurdDesk roadmap
+- [x] Create and verify the official pain-point-focused social preview, replace stale logo assets, and update sharing metadata.
 - [x] Build the branded main website, interactive product stage, workflow, customizer, pricing, and footer.
 - [x] Build saved business onboarding, owner sign-in, optional staff invitations, and launch links. New owners verify email before staff setup.
 - [x] Build working customer ticket intake and operator queue with WhatsApp handoffs.

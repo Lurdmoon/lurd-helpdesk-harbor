@@ -5,6 +5,7 @@ export const Route = createFileRoute("/privacy")({
     pageHead(
       "Privacy Policy",
       "How LurdDesk handles business accounts, customer ticket details, and WhatsApp handoffs.",
+      "/privacy",
     ),
   component: Page,
 });

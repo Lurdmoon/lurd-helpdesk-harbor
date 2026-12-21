@@ -5,6 +5,7 @@ export const Route = createFileRoute("/terms")({
     pageHead(
       "Terms of Use",
       "Terms for LurdDesk business accounts, ticket credits, staff access, and customer queue services.",
+      "/terms",
     ),
   component: Page,
 });

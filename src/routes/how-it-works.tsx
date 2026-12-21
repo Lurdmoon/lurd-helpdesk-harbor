@@ -6,6 +6,7 @@ export const Route = createFileRoute("/how-it-works")({
     pageHead(
       "How It Works",
       "Share a branded link, work the queue in order, and close the loop on WhatsApp with LurdDesk.",
+      "/how-it-works",
     ),
   component: Page,
 });

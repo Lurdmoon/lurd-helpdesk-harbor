@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LurdDesk official social preview</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+    <style>
+      :root {
+        --canvas: #ffffff;
+        --ink: #0a0a0a;
+        --muted: #52525b;
+        --subtle: #71717a;
+        --accent: #ea580c;
+        --rule: #e4e4e7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: var(--canvas);
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--ink);
+        letter-spacing: 0;
+      }
+      .canvas {
+        width: 1200px;
+        height: 630px;
+        padding: 80px;
+        position: relative;
+      }
+      .metadata {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: none;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-top: 62px;
+      }
+      .mark {
+        width: 150px;
+        height: 150px;
+        flex: none;
+      }
+      .wordmark {
+        margin: 0;
+        font-size: 88px;
+        line-height: 1.15;
+        font-weight: 800;
+      }
+      .period {
+        color: var(--accent);
+      }
+      .subtitle {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 26px;
+        line-height: 1.5;
+        font-weight: 400;
+      }
+      .pain {
+        margin: 48px 0 0;
+        font-size: 34px;
+        line-height: 1.4;
+        font-weight: 700;
+      }
+      .resolution {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 22px;
+        line-height: 1.5;
+      }
+      footer {
+        position: absolute;
+        left: 80px;
+        right: 80px;
+        bottom: 80px;
+        border-top: 1px solid var(--rule);
+        padding-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        font-size: 14px;
+      }
+      .sectors {
+        color: var(--subtle);
+      }
+      .domain {
+        color: var(--ink);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <div class="metadata"><span class="dot"></span>QUEUE &amp; STOREFRONT INFRASTRUCTURE</div>
+      <div class="lockup">
+        <svg
+          class="mark"
+          width="150"
+          height="150"
+          viewBox="0 0 100 100"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect x="28" y="18" width="44" height="15" rx="7.5" fill="#EA580C" />
+          <circle cx="19.5" cy="50" r="7.5" fill="#EA580C" />
+          <rect x="33" y="42.5" width="55" height="15" rx="7.5" fill="#EA580C" />
+          <rect x="28" y="67" width="44" height="15" rx="7.5" fill="#EA580C" />
+        </svg>
+        <div>
+          <h1 class="wordmark">LurdDesk<span class="period">.</span></h1>
+          <p class="subtitle">Create your desk. Manage queues.<br />Serve customers faster.</p>
+        </div>
+      </div>
+      <p class="pain">Buried DMs. Crowded counters. “Any update?”</p>
+      <p class="resolution">One branded link. One clear queue. Every customer in the loop.</p>
+      <footer>
+        <span class="sectors">Barbershops • Print &amp; Clearance • Laundry • Walk-in queues</span>
+        <span class="domain">lurd-helpdesk-harbor.lovable.app</span>
+      </footer>
+    </main>
+  </body>
+</html>
